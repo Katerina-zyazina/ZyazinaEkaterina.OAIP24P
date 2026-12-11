@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Все заявки</title>
+</head>
+<body>
+    <h1>Все заявки</h1>
+
+    <!-- 4. Цикл for перебирает все заявки + Дополнительное задание (нумерация) -->
+    {% if applications %}
+        {% for item in applications %}
+            <hr>
+            <h3>Заявка №{{ loop.index }}: {{ item.name }}</h3>
+            <p><strong>Возраст:</strong> {{ item.age }}</p>
+            <p><strong>Направление:</strong> {{ item.direction }}</p>
+            <p><strong>Цель:</strong> {{ item.goal }}</p>
+        {% endfor %}
+    {% else %}
+        <p>Пока заявок нет.</p>
+    {% endif %}
+
+    <br>
+    <a href="/">Вернуться к форме</a>
+</body>
+</html>
