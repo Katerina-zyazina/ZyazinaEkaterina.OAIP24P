@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Результат</title>
+</head>
+<body>
+
+<h1>Заявка принята!</h1>
+
+<p><strong>Имя:</strong> {{ name }}</p>
+<p><strong>Возраст:</strong> {{ age }}</p>
+<p><strong>Направление:</strong> {{ direction }}</p>
+<p><strong>Цель участия:</strong> {{ goal }}</p>
+
+<hr>
+
+<!-- Условное сообщение в зависимости от возраста -->
+{% if age < 18 %}
+    <p>Добро пожаловать! Желаем успехов в обучении!</p>
+{% else %}
+    <p>Добро пожаловать! Желаем интересных проектов и новых достижений!</p>
+{% endif %}
+
+<br>
+<a href="/">Вернуться к форме</a>
+
+</body>
+</html>
