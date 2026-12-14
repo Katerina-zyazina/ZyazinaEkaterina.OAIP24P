@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Все заявки IT-клуба</title>
+</head>
+<body>
+    <h1>Все заявки</h1>
+    
+    <!-- Вывод статистики (Дополнительные задания) -->
+    <p><strong>Всего заявок:</strong> {{ total }}</p>
+    {% if total > 0 %}
+        <p><strong>Средний возраст участников:</strong> {{ avg_age }}</p>
+    {% endif %}
+
+    <hr>
+
+    <!-- Цикл вывода заявок -->
+    {% for item in applications %}
+        <h3>Заявка №{{ item["id"] }} — {{ item["name"] }}</h3>
+        <p>Возраст: {{ item["age"] }}</p>
+        <p>Направление: {{ item["direction"] }}</p>
+        <p>Цель вступления: {{ item["goal"] }}</p>
+        <hr>
+    {% else %}
+        <p><em>Пока заявок нет.</em></p>
+    {% endfor %}
+
+    <br>
+    <a href="/">← Вернуться к форме регистрации</a>
+</body>
+</html>
