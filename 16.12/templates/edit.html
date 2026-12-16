@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Редактирование заявки</title>
+</head>
+<body>
+    <h1>Редактирование заявки №{{ application['id'] }}</h1>
+
+    <!-- Flash-сообщения (например, об ошибках валидации) -->
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p style="color: red;"><strong>{{ message }}</strong></p>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST">
+        <label>Имя:</label><br>
+        <input type="text" name="username"
+               value="{{ application['name'] }}" required><br><br>
+
+        <label>Возраст (14–100):</label><br>
+        <input type="number" name="age" min="14" max="100"
+               value="{{ application['age'] }}" required><br><br>
+
+        <label>Направление:</label><br>
+        <select name="direction">
+            <option value="Python"
+                {% if application['direction'] == 'Python' %}selected{% endif %}>
+                Python
+            </option>
+            <option value="Web-разработка"
+                {% if application['direction'] == 'Web-разработка' %}selected{% endif %}>
+                Web-разработка
+            </option>
+            <option value="Тестирование"
+                {% if application['direction'] == 'Тестирование' %}selected{% endif %}>
+                Тестирование
+            </option>
+        </select><br><br>
+
+        <label>Цель (минимум 5 символов):</label><br>
+        <textarea name="goal" rows="4" cols="40" required>{{ application['goal'] }}</textarea><br><br>
+
+        <button type="submit">Сохранить изменения</button>
+        <!-- Доп. задание 4: ссылка "Отмена" -->
+        <a href="/applications">Отмена</a>
+    </form>
+
+    <br>
+    <a href="/applications">← Вернуться к списку заявок</a>
+</body>
+</html>
